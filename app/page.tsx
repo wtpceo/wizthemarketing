@@ -1,10 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-
 export default function Home() {
-  const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
-  
   const mediaTypes = [
     { name: '체험단', color: 'from-rose-500 to-pink-600' },
     { name: '브랜드 블로그', color: 'from-emerald-500 to-teal-600' },
@@ -15,13 +11,6 @@ export default function Home() {
     { name: '홈페이지', color: 'from-indigo-500 to-blue-600' },
     { name: '랜딩페이지', color: 'from-yellow-500 to-amber-600' }
   ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentMediaIndex((prev) => (prev + 1) % mediaTypes.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <main className="min-h-screen bg-white">
